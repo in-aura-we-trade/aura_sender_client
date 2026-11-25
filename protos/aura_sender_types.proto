@@ -32,13 +32,8 @@ message HeliusMeta {
   bool sqwos_only = 1;
 }
 
-message JitoMeta {
-  bool grpc = 1;
-  bool rpc = 2;
-}
-
 message SendProcessors {
-  JitoMeta jito = 1;
+  bool jito = 1;
   AuraMeta aura = 2;
   bool bloxroute = 3;
   bool nozomi = 4;
@@ -54,8 +49,11 @@ message SendProcessors {
   bool raiden = 14;
   bool circular = 15;
   bool flash_block = 16;
-  bool moon = 17;
-  bool blocksprint = 18;
+  bool blocksprint = 17;
+  bool landx = 18;
+  bool manka = 19;
+  bool blockrush = 20;
+  bool meridian = 21;
 }
 
 message TxnData {
@@ -66,7 +64,7 @@ message TxnData {
 }
 
 message TxnMeta {
-  bool include_dont_front = 1;
+  optional Address include_dont_front = 1;
   optional uint32 max_cu = 2;
   optional uint32 max_loaded_data = 3;
   optional uint64 max_tip = 4;

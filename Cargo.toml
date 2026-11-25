@@ -4,23 +4,22 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-anyhow = { version = "1", optional = true }
+arrayvec = "0.7"
 inventory = { version = "0.3", optional = true }
-libloading = { version = "0.9", optional = true }
-proto_rs = { version = "0.11", features = ["solana", "stable"], optional = true }
+proto_rs = { git = "https://github.com/4r33x/proto-rs", rev = "c8010d8ec7bd4f2d9037a6e2a82210ccfc9f357e", features = ["solana", "stable"], optional = true }
 solana-address = { version = "2", features = ["wincode"] }
 solana-hash = "4"
-solana-instruction = { version = "3", features = ["wincode"] }
-solana-keypair = "3"
-solana-message = { version = "4", features = ["wincode"] }
-solana-signature = { version = "3", optional = true }
-solana-transaction = { version = "4", features = ["wincode"] }
-tonic = { version = "0.14", optional = true }
-wincode = { version = "0.5", features = ["derive"] }
+solana-instruction = { version = "4", features = ["wincode"] }
+solana-keypair = "4"
+solana-message = { version = "5", features = ["wincode"] }
+solana-transaction = { version = "5", features = ["wincode"] }
+wincode = { version = "0.6", features = ["derive"] }
 
 [features]
 default = []
 build-schemas = ["dep:inventory", "proto", "proto_rs/build-schemas"]
-client = ["dep:solana-signature", "dep:tonic", "proto"]
-ffi = ["dep:anyhow", "dep:libloading", "dep:solana-signature"]
 proto = ["dep:proto_rs"]
+
+[patch.crates-io]
+# Required by the Solana-v13-compatible proto_rs revision.
+tonic = { git = "https://github.com/4r33x/proto-rs", rev = "c8010d8ec7bd4f2d9037a6e2a82210ccfc9f357e" }
